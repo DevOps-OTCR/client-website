@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Mail, Phone, MapPin, Clock, Send, Linkedin, Instagram } from "lucide-react";
+import { Send } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
