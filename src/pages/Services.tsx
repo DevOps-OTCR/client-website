@@ -5,9 +5,9 @@ import { Calendar, Clock, CheckCircle, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import img2548 from "@/assets/IMG_2548.jpg";
-import img2547 from "@/assets/IMG_2547.jpg";
-import img2549 from "@/assets/IMG_2549.jpg";
+import img2548 from "@/assets/IMG_2548.webp";
+import img2547 from "@/assets/IMG_2547.webp";
+import img2549 from "@/assets/IMG_2549.webp";
 
 const Services = () => {
   const fullTimeProjects = {
