@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, Star, Users, Award, Target, CheckCircle, Zap, TrendingUp, Globe, ArrowUpRight, Play, ChevronRight, Sparkles } from "lucide-react";
+import { ArrowRight, Star, CheckCircle, Zap, TrendingUp, Globe, ArrowUpRight, Play, ChevronRight, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import heroBackground from "@/assets/chicago-skyline-blue.jpg";
 import Header from "@/components/Header";
@@ -20,31 +20,13 @@ import morningstarLogo from "@/assets/morningstar.png";
 import bloombergLogo from "@/assets/Bloomberg.webp";
 import chicagoCubsLogo from "@/assets/ChicagoCubs.png";
 import capitalOneLogo from "@/assets/CapitalOne.png";
+import googleLogo from "@/assets/google.svg";
+import accentureLogo from "@/assets/accenture.svg";
+import microsoftLogo from "@/assets/microsoft.svg";
 
 const Index = () => {
   const [currentClientIndex, setCurrentClientIndex] = useState(0);
   const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
-
-  const metrics = [
-    {
-      icon: Users,
-      value: "50+",
-      label: "Clients Served",
-      description: "Successful partnerships with leading organizations"
-    },
-    {
-      icon: Award,
-      value: "Top",
-      label: "Student Talent",
-      description: "Elite consultants from University Of Illinois"
-    },
-    {
-      icon: Target,
-      value: "10+",
-      label: "Years of Impact",
-      description: "Proven track record of delivering results"
-    }
-  ];
 
   const quickMetrics = [
     { value: "200+", label: "Clients" },
@@ -80,13 +62,13 @@ const Index = () => {
       name: "Google", 
       logo: "GG", 
       industry: "Technology",
-      logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/2560px-Google_2015_logo.svg.png"
+      logoUrl: googleLogo
     },
     { 
       name: "Accenture", 
       logo: "AC", 
       industry: "Consulting",
-      logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Accenture.svg/2560px-Accenture.svg.png"
+      logoUrl: accentureLogo
     },
     { 
       name: "Morningstar", 
@@ -104,7 +86,7 @@ const Index = () => {
       name: "Microsoft", 
       logo: "MS", 
       industry: "Technology",
-      logoUrl: "https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg"
+      logoUrl: microsoftLogo
     },
     { 
       name: "Starbucks", 

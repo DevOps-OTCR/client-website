@@ -1,50 +1,11 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FileText, Presentation, Download, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { useToast } from "@/hooks/use-toast";
-import { useState } from "react";
 
 const Sponsors = () => {
-  const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    message: ""
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      toast({
-        title: "Please fill in all required fields",
-        description: "Name, email, and message are required.",
-        variant: "destructive"
-      });
-      return;
-    }
-    toast({
-      title: "Sponsorship interest sent!",
-      description: "We'll get back to you soon.",
-    });
-    setFormData({
-      name: "",
-      email: "",
-      company: "",
-      message: ""
-    });
-  };
-
-  const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-  };
-
   return (
     <div className="min-h-screen">
       <Header />
@@ -64,7 +25,7 @@ const Sponsors = () => {
       </section>
 
       {/* Interactive Documents Section */}
-      <section className="pt-20 pb-4 bg-background">
+      <section className="pt-20 pb-12 bg-background">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
@@ -141,82 +102,6 @@ const Sponsors = () => {
                 </Button>
               </CardContent>
             </Card>
-          </div>
-        </div>
-      </section>
-      {/* Sponsorship Contact Form Section */}
-      <section className="pt-4 pb-12 bg-gradient-to-br from-background via-background/95 to-primary/5 relative">
-        <div className="container mx-auto px-4 lg:px-8 relative z-10">
-          <div className="flex justify-center">
-            <div className="w-full max-w-2xl">
-              <Card className="shadow-strong border-2 border-primary/20 bg-gradient-to-br from-card to-card/50 backdrop-blur-sm relative overflow-hidden group">
-                <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-primary/20 rounded-lg blur-xl opacity-0 group-hover:opacity-30 transition-opacity duration-700"></div>
-                <CardHeader className="relative z-10">
-                  <CardTitle className="text-2xl bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">Interested in Sponsoring?</CardTitle>
-                  <p className="text-muted-foreground">
-                    Fill out the form below and our team will reach out to you about sponsorship opportunities.
-                  </p>
-                </CardHeader>
-                <CardContent className="relative z-10">
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="name">Full Name *</Label>
-                        <Input
-                          id="name"
-                          type="text"
-                          placeholder="John Smith"
-                          value={formData.name}
-                          onChange={(e) => handleInputChange("name", e.target.value)}
-                          required
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="email">Email Address *</Label>
-                        <Input
-                          id="email"
-                          type="email"
-                          placeholder="john@company.com"
-                          value={formData.email}
-                          onChange={(e) => handleInputChange("email", e.target.value)}
-                          required
-                        />
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="company">Company/Organization</Label>
-                      <Input
-                        id="company"
-                        type="text"
-                        placeholder="Your Company Name"
-                        value={formData.company}
-                        onChange={(e) => handleInputChange("company", e.target.value)}
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="message">Sponsorship Details *</Label>
-                      <Textarea
-                        id="message"
-                        placeholder="Tell us about your interest in sponsoring..."
-                        rows={5}
-                        value={formData.message}
-                        onChange={(e) => handleInputChange("message", e.target.value)}
-                        required
-                      />
-                    </div>
-                    <Button 
-                      type="submit" 
-                      size="lg" 
-                      className="w-full bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary text-primary-foreground font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 border-0" 
-                      variant="default"
-                    >
-                      Send Sponsorship Interest
-                    </Button>
-                  </form>
-                </CardContent>
-              </Card>
-            </div>
           </div>
         </div>
       </section>

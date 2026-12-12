@@ -290,11 +290,6 @@ const About = () => {
                         alt={leader.name}
                         className="w-full h-full block object-cover"
                         style={{ objectPosition: leader.objectPosition ?? "50% 50%" }}
-                        onError={(e) => {
-                          const target = e.target as HTMLImageElement;
-                          target.src =
-                            "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face";
-                        }}
                         loading="lazy"
                       />
                     </div>
