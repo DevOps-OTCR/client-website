@@ -7,16 +7,16 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 // Import headshot images
-import aaronImg from "@/assets/aaron.jpeg";
-import lakshImg from "@/assets/laksh.jpeg";
-import shritanImg from "@/assets/shritan.jpeg";
-import ivanImg from "@/assets/ivan.jpeg";
-import rohanImg from "@/assets/rohan.jpeg";
-import manImg from "@/assets/man.jpeg";
-import anuImg from "@/assets/anu.jpeg";
-import chinmayImg from "@/assets/chinmay.jpeg";
-import rishabhImg from "@/assets/rishabh.jpeg";
-import img2546 from "@/assets/IMG_2546.jpg";
+import aaronImg from "@/assets/aaron.webp";
+import lakshImg from "@/assets/laksh.webp";
+import shritanImg from "@/assets/shritan.webp";
+import ivanImg from "@/assets/ivan.webp";
+import rohanImg from "@/assets/rohan.webp";
+import manImg from "@/assets/man.webp";
+import anuImg from "@/assets/anu.webp";
+import chinmayImg from "@/assets/chinmay.webp";
+import rishabhImg from "@/assets/rishabh.webp";
+import img2546 from "@/assets/IMG_2546.webp";
 
 const About = () => {
   const leadership = [
