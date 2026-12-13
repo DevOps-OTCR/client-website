@@ -27,7 +27,8 @@ const Header = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="container mx-auto px-4 lg:px-8">
+      {/* Wide screens: spread the header to 9% side margins (matches the Home hero) */}
+      <div className="container mx-auto px-4 lg:px-8 min-[1630px]:max-w-none min-[1630px]:px-[9vw]">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center">

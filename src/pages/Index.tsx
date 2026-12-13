@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Star, CheckCircle, Zap, TrendingUp, Globe, ArrowUpRight, Play, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import heroBackground from "@/assets/chicago-skyline-blue.jpg";
+import heroImage from "@/assets/hero-team.webp";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useEffect, useState } from "react";
@@ -154,37 +154,49 @@ const Index = () => {
     <div className="min-h-screen">
       <Header />
       
-      {/* Hero Section - Full Screen with Elegant Background */}
-      <section 
-        className="relative min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat overflow-hidden"
-        style={{ backgroundImage: `url(${heroBackground})` }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/85 to-primary/30"></div>
-        
+      {/* Hero Section: text on the left, team photo on the right fading into the background */}
+      <section className="relative min-h-screen flex items-center overflow-hidden bg-background">
+        {/* Photo: full-bleed behind the text on small screens, right side with a left fade on large screens */}
+        <div className="absolute inset-0 lg:top-16 lg:left-auto lg:w-[60%] 2xl:w-[55%] [mask-image:linear-gradient(to_bottom,black_70%,transparent)] lg:[mask-image:linear-gradient(to_right,transparent_5%,rgba(0,0,0,.6)_35%,black_60%)]">
+          <img
+            src={heroImage}
+            alt="The OTCR team on the staircase of the Gies College of Business building"
+            width={681}
+            height={1023}
+            fetchPriority="high"
+            className="h-full w-full object-cover object-[50%_58%]"
+          />
+          {/* Keep the original tint over the photo */}
+          <div className="absolute inset-0 bg-gradient-to-br from-background/60 via-background/30 to-primary/20 lg:from-background/40 lg:via-transparent"></div>
+        </div>
+
+        {/* Small screens: darken the photo so the text stays readable */}
+        <div className="absolute inset-0 bg-background/80 lg:hidden"></div>
+
         {/* Sophisticated animated gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-primary/15 via-transparent to-accent/15 animate-pulse"></div>
-        
-        <div className="relative z-10 text-center text-white px-4 max-w-6xl mx-auto">
-          <div className="space-y-8">
 
-            
+        {/* Same container and wide-screen margins as the header so the text lines up with the logo */}
+        <div className="relative z-10 w-full container mx-auto px-4 lg:px-8 min-[1630px]:max-w-none min-[1630px]:px-[9vw] text-white">
+          {/* Text column stays left of the photo; sizes scale with the screen width */}
+          <div className="max-w-2xl lg:max-w-[min(40rem,42vw)] space-y-8 text-center lg:text-left">
             {/* Main Headline */}
-            <h1 className="text-6xl md:text-8xl font-bold leading-tight">
+            <h1 className="text-[clamp(3.5rem,1rem+5vw,7rem)] font-bold leading-tight">
               <span className="block text-white">OTCR</span>
               <span className="block text-primary mt-2">Consulting</span>
-          </h1>
-            
+            </h1>
+
             {/* Subtitle */}
-            <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed">
-            Empowering businesses through strategic consulting and innovative solutions. 
-            Led by top student talent, delivering real-world impact.
-          </p>
-            
+            <p className="text-[clamp(1.125rem,0.6rem+1vw,1.625rem)] text-white/90 max-w-xl lg:max-w-none mx-auto lg:mx-0 leading-relaxed">
+              Empowering businesses through strategic consulting and innovative solutions.
+              Led by top student talent, delivering real-world impact.
+            </p>
+
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
+            <div className="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start">
               <Button size="lg" asChild className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 text-lg">
-              <Link to="/contact">
-               Contact Us
+                <Link to="/contact">
+                  Contact Us
                   <ArrowUpRight className="ml-2" size={24} />
                 </Link>
               </Button>
@@ -192,12 +204,12 @@ const Index = () => {
                 <Link to="/projects">
                   <Play className="mr-2" size={24} />
                   View Our Work
-              </Link>
-            </Button>
+                </Link>
+              </Button>
             </div>
           </div>
         </div>
-        
+
         {/* Scroll indicator */}
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
           <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
