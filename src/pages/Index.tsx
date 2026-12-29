@@ -25,7 +25,9 @@ import microsoftLogo from "@/assets/microsoft.svg";
 
 const Index = () => {
   const [currentClientIndex, setCurrentClientIndex] = useState(0);
-  const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
+  // Auto-advance stops for good once the visitor uses the arrows or dots,
+  // so a manual click is never followed by an unexpected jump.
+  const [clientsAutoplay, setClientsAutoplay] = useState(true);
 
   const quickMetrics = [
     { value: "200+", label: "Clients" },
@@ -129,8 +131,24 @@ const Index = () => {
     }
   ];
 
-  // Auto-rotate clients
+  const showClientGroup = (index: number) => {
+    setClientsAutoplay(false);
+    setCurrentClientIndex(index);
+  };
+
+  const prevClientGroup = () => {
+    const next = currentClientIndex - 3;
+    showClientGroup(next < 0 ? Math.max(0, pastClients.length - 3) : next);
+  };
+
+  const nextClientGroup = () => {
+    const next = currentClientIndex + 3;
+    showClientGroup(next >= pastClients.length ? 0 : next);
+  };
+
+  // Auto-rotate clients until the visitor takes over
   useEffect(() => {
+    if (!clientsAutoplay) return;
     const interval = setInterval(() => {
       setCurrentClientIndex((prev) => {
         const next = prev + 3;
@@ -138,17 +156,7 @@ const Index = () => {
       });
     }, 4000);
     return () => clearInterval(interval);
-  }, [pastClients.length]);
-
-  // Auto-rotate testimonials
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTestimonialIndex((prev) => {
-        return (prev + 1) % testimonials.length;
-      });
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [testimonials.length]);
+  }, [clientsAutoplay, pastClients.length]);
 
   return (
     <div className="min-h-screen">
@@ -302,10 +310,8 @@ const Index = () => {
           <div className="relative max-w-6xl mx-auto">
             {/* Enhanced Navigation Arrows */}
             <button
-              onClick={() => setCurrentClientIndex((prev) => {
-                const next = prev - 3;
-                return next < 0 ? Math.max(0, pastClients.length - 3) : next;
-              })}
+              onClick={prevClientGroup}
+              aria-label="Previous clients"
               className="absolute left-6 top-1/2 transform -translate-y-1/2 z-10 p-3 bg-gradient-to-r from-primary/20 to-primary/10 backdrop-blur-md rounded-full hover:bg-gradient-to-r hover:from-primary/30 hover:to-primary/20 transition-all duration-300 shadow-lg hover:shadow-xl border border-primary/20"
             >
               <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -314,10 +320,8 @@ const Index = () => {
             </button>
             
             <button
-              onClick={() => setCurrentClientIndex((prev) => {
-                const next = prev + 3;
-                return next >= pastClients.length ? 0 : next;
-              })}
+              onClick={nextClientGroup}
+              aria-label="Next clients"
               className="absolute right-6 top-1/2 transform -translate-y-1/2 z-10 p-3 bg-gradient-to-r from-primary/20 to-primary/10 backdrop-blur-md rounded-full hover:bg-gradient-to-r hover:from-primary/30 hover:to-primary/20 transition-all duration-300 shadow-lg hover:shadow-xl border border-primary/20"
             >
               <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -381,7 +385,8 @@ const Index = () => {
               {Array.from({ length: Math.ceil(pastClients.length / 3) }, (_, groupIndex) => (
                 <button
                   key={groupIndex}
-                  onClick={() => setCurrentClientIndex(groupIndex * 3)}
+                  onClick={() => showClientGroup(groupIndex * 3)}
+                  aria-label={`Show client group ${groupIndex + 1}`}
                   className={`w-5 h-5 rounded-full transition-all duration-500 shadow-lg ${
                     Math.floor(currentClientIndex / 3) === groupIndex
                       ? 'bg-gradient-to-r from-primary to-primary/80 scale-125 shadow-primary/50'
@@ -396,7 +401,7 @@ const Index = () => {
 
 
 
-      {/* Testimonials Section - Rotating Cards */}
+      {/* Testimonials Section - both shown side by side, no rotation */}
       <section className="py-12 bg-gradient-subtle">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center mb-12">
@@ -410,45 +415,30 @@ const Index = () => {
           </div>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {[currentTestimonialIndex, (currentTestimonialIndex + 1) % testimonials.length].map((index) => (
-              <Card key={index} className="p-8 shadow-strong border-0 bg-gradient-to-br from-card to-card/50 relative overflow-hidden group">
+            {testimonials.map((testimonial) => (
+              <Card key={testimonial.author} className="p-8 shadow-strong border-0 bg-gradient-to-br from-card to-card/50 relative overflow-hidden group">
                 {/* Animated background effect */}
                 <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
                 
                 <CardContent className="space-y-6 relative z-10">
                   <div className="flex justify-center space-x-1 mb-6">
-                    {[...Array(testimonials[index].rating)].map((_, i) => (
-                      <Star key={i} size={24} className="fill-accent text-accent animate-pulse" style={{ animationDelay: `${i * 100}ms` }} />
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Star key={i} size={24} className="fill-accent text-accent" />
                     ))}
                   </div>
                   <blockquote className="text-foreground italic text-lg md:text-xl leading-relaxed text-center font-light">
-                    "{testimonials[index].quote}"
+                    "{testimonial.quote}"
                   </blockquote>
                   <div className="border-t border-border pt-6 text-center">
                     <div className="font-semibold text-foreground text-lg mb-1">
-                      {testimonials[index].author}
+                      {testimonial.author}
                     </div>
                     <div className="text-muted-foreground text-sm">
-                      {testimonials[index].role}
+                      {testimonial.role}
                     </div>
                   </div>
                 </CardContent>
               </Card>
-            ))}
-          </div>
-          
-          {/* Navigation dots */}
-          <div className="flex justify-center mt-8 space-x-3">
-            {testimonials.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentTestimonialIndex(index)}
-                className={`w-4 h-4 rounded-full transition-all duration-300 ${
-                  currentTestimonialIndex === index
-                    ? 'bg-primary scale-125'
-                    : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
-                }`}
-              />
             ))}
           </div>
         </div>

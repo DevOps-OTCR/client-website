@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -209,17 +209,17 @@ const Projects = () => {
       </section>
 
       {/* Filters Section */}
-      <section className="py-8 bg-background border-b border-border">
+      <section className="py-6 bg-background border-b border-border">
         <div className="container mx-auto px-4 lg:px-8">
-          <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
+          <div className="flex flex-col md:flex-row gap-4 md:items-center justify-between">
             <div className="flex items-center gap-2">
-              <Filter size={20} className="text-muted-foreground" />
-              <span className="font-medium text-foreground">Filter Projects:</span>
+              <Filter size={20} className="text-muted-foreground" aria-hidden="true" />
+              <span className="font-medium text-foreground">Filter projects</span>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full md:w-auto">
               <Select value={industryFilter} onValueChange={setIndustryFilter}>
-                <SelectTrigger className="w-48">
+                <SelectTrigger className="w-full md:w-48 h-11" aria-label="Industry">
                   <SelectValue placeholder="Industry" />
                 </SelectTrigger>
                 <SelectContent>
@@ -237,7 +237,7 @@ const Projects = () => {
               </Select>
 
               <Select value={durationFilter} onValueChange={setDurationFilter}>
-                <SelectTrigger className="w-48">
+                <SelectTrigger className="w-full md:w-48 h-11" aria-label="Duration">
                   <SelectValue placeholder="Duration" />
                 </SelectTrigger>
                 <SelectContent>
@@ -248,7 +248,7 @@ const Projects = () => {
               </Select>
 
               <Select value={typeFilter} onValueChange={setTypeFilter}>
-                <SelectTrigger className="w-48">
+                <SelectTrigger className="w-full md:w-48 h-11" aria-label="Project type">
                   <SelectValue placeholder="Project Type" />
                 </SelectTrigger>
                 <SelectContent>
@@ -265,81 +265,76 @@ const Projects = () => {
       </section>
 
       {/* Projects Grid */}
-      <section className="py-20 bg-background">
+      <section className="pt-12 pb-20 bg-background">
         <div className="container mx-auto px-4 lg:px-8">
-          <div className="mb-8">
-            <p className="text-muted-foreground">
-              Showing {filteredProjects.length} of {projects.length} projects
-            </p>
-          </div>
+          <p className="mb-6 text-sm text-muted-foreground" aria-live="polite">
+            Showing {filteredProjects.length} of {projects.length} projects
+          </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Card spacing follows one scale (4/8/12/16/24/32): 24px padding on
+              phones, 28 on tablets, 32 from 1024px; 12px between cards on
+              phones, 24 above. Every block starts on the title's left edge. */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-6">
             {filteredProjects.map((project) => (
-              <Card key={project.id} className="shadow-medium hover:shadow-strong transition-all duration-300">
-                <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 bg-gradient-primary rounded-lg">{getIcon(project.type)}</div>
-                      <div>
-                        <CardTitle className="text-xl">{project.title}</CardTitle>
-                        {/* Company name removed from UI intentionally */}
-                        {/* <p className="text-muted-foreground">{project.client}</p> */}
-                      </div>
-                    </div>
+              <Card
+                key={project.id}
+                className="flex flex-col p-6 sm:p-7 lg:p-8 shadow-none rounded-xl"
+              >
+                <div className="flex items-start gap-3">
+                  <div
+                    className="shrink-0 grid place-items-center w-10 h-10 bg-gradient-primary rounded-lg"
+                    aria-hidden="true"
+                  >
+                    {getIcon(project.type)}
                   </div>
+                  <CardTitle className="text-xl leading-snug pt-1.5">{project.title}</CardTitle>
+                </div>
 
-                  <div className="flex flex-wrap gap-2 mt-4">
-                    <Badge variant="default">{project.industry}</Badge>
-                    <Badge variant="secondary">{project.duration}</Badge>
-                    <Badge variant="outline">{project.type}</Badge>
-                  </div>
-                </CardHeader>
+                <div className="flex flex-wrap gap-2 mt-4">
+                  <Badge variant="default" className="text-[13px] font-medium">{project.industry}</Badge>
+                  <Badge variant="secondary" className="text-[13px] font-medium">{project.duration}</Badge>
+                  <Badge variant="outline" className="text-[13px] font-medium">{project.type}</Badge>
+                </div>
 
-                <CardContent className="space-y-6">
-                  <p className="text-muted-foreground">{project.description}</p>
+                <p className="mt-6 text-base leading-relaxed text-foreground/85">{project.description}</p>
 
-                  <div>
-                    <h4 className="font-semibold text-foreground mb-3">Key Results</h4>
-                    <ul className="space-y-1">
-                      {project.results.map((result, index) => (
-                        <li key={index} className="text-sm text-muted-foreground flex items-center gap-2">
-                          <div className="w-1.5 h-1.5 bg-primary rounded-full"></div>
-                          {result}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                <div className="mt-6">
+                  <h4 className="font-semibold text-foreground mb-3">Key Results</h4>
+                  <ul className="space-y-2">
+                    {project.results.map((result) => (
+                      <li key={result} className="text-base text-foreground/85 flex items-center gap-3">
+                        <span className="w-1.5 h-1.5 shrink-0 bg-primary rounded-full" aria-hidden="true" />
+                        {result}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-                  <div className="grid grid-cols-2 gap-4 pt-4 border-t border-border">
+                {/* mt-auto pins the meta block to the bottom, so the divider
+                    lines up across cards in the same row. */}
+                <div className="mt-auto pt-6">
+                  <div className="grid grid-cols-2 gap-4 pt-6 border-t border-border">
                     <div>
                       <span className="text-sm text-muted-foreground">Timeline</span>
-                      <p className="font-medium text-foreground">{project.timeline}</p>
+                      <p className="mt-1 font-medium text-foreground">{project.timeline}</p>
                     </div>
                     <div>
                       <span className="text-sm text-muted-foreground">Team Size</span>
-                      <p className="font-medium text-foreground">{project.teamSize}</p>
+                      <p className="mt-1 font-medium text-foreground">{project.teamSize}</p>
                     </div>
                   </div>
 
-                  {/* Project Manager field removed */}
-                  {/* {project.projectManager && (
-                    <div>
-                      <span className="text-sm text-muted-foreground">Project Manager</span>
-                      <p className="font-medium text-foreground">{project.projectManager}</p>
-                    </div>
-                  )} */}
-
-                  <div>
-                    <span className="text-sm text-muted-foreground mb-2 block">Technologies Used</span>
-                    <div className="flex flex-wrap gap-1">
-                      {project.technologies.map((tech, index) => (
-                        <Badge key={index} variant="outline" className="text-xs">
+                  <div className="mt-6">
+                    <span className="text-sm text-muted-foreground mb-3 block">Technologies Used</span>
+                    <div className="flex flex-wrap gap-2">
+                      {project.technologies.map((tech) => (
+                        <Badge key={tech} variant="outline" className="text-[13px] font-medium">
                           {tech}
                         </Badge>
                       ))}
                     </div>
                   </div>
-                </CardContent>
+                </div>
               </Card>
             ))}
           </div>
