@@ -6,111 +6,87 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-// Import headshot images
-import aaronImg from "@/assets/aaron.webp";
-import lakshImg from "@/assets/laksh.webp";
-import shritanImg from "@/assets/shritan.webp";
-import ivanImg from "@/assets/ivan.webp";
-import rohanImg from "@/assets/rohan.webp";
-import manImg from "@/assets/man.webp";
-import anuImg from "@/assets/anu.webp";
-import chinmayImg from "@/assets/chinmay.webp";
-import rishabhImg from "@/assets/rishabh.webp";
+// Headshots (256px webp). A partner without `image` shows their initials.
+import kavyaImg from "@/assets/kavya.webp";
+import everettImg from "@/assets/everett.webp";
+import rileyImg from "@/assets/riley.webp";
+import kaleyImg from "@/assets/kaley.webp";
+import vittoriaImg from "@/assets/vittoria.webp";
+import arnavImg from "@/assets/arnav.webp";
 import img2546 from "@/assets/IMG_2546.webp";
 
 const About = () => {
-  const leadership = [
+  type Leader = {
+    name: string;
+    role: string;
+    bio: string;
+    education: string;
+    linkedin?: string;
+    email?: string;
+    image?: string;
+    objectPosition?: string;
+  };
+
+  // SP27 partner team, as announced in #announcements on 2026-12-28.
+  const leadership: Leader[] = [
     {
-      name: "Aaron Poetzel",
-      role: "Internal Operations Partner",
+      name: "Kavya Uppal",
+      role: "Managing Partner",
       bio: "",
       education: "University of Illinois at Urbana-Champaign",
-      linkedin: "https://www.linkedin.com/in/aaron-poetzel/",
-      email: "poetzel3@illinois.edu",
-      image: aaronImg,
-      objectPosition: "50% 50%",
+      email: "kuppa6@illinois.edu",
+      linkedin: "https://www.linkedin.com/in/kavya-uppal/",
+      image: kavyaImg,
     },
     {
-      name: "Laksh Sharma",
-      role: "Executive Partner",
+      name: "Everett Liu",
+      role: "Managing Partner",
       bio: "",
       education: "University of Illinois at Urbana-Champaign",
-      linkedin: "https://linkedin.com/in/laksh-sharma-690b6a298",
-      email: "lsharma2@illinois.edu",
-      image: lakshImg,
-      objectPosition: "50% 50%",
+      email: "eliu14@illinois.edu",
+      linkedin: "https://www.linkedin.com/in/everett-liu/",
+      image: everettImg,
     },
     {
-      name: "Man Kwanpracha",
-      role: "Project Excellence Partner",
+      name: "Riley Latimer",
+      role: "Project Development Partner",
       bio: "",
       education: "University of Illinois at Urbana-Champaign",
-      linkedin: "https://www.linkedin.com/in/songkrit-kwanpracha/",
-      email: "mank3@illinois.edu",
-      image: manImg,
-      objectPosition: "50% 50%",
+      email: "rileyk1@illinois.edu",
+      linkedin: "https://www.linkedin.com/in/riley-latimer-uiuc/",
+      image: rileyImg,
     },
     {
-      name: "Shritan Bhupathiraju",
-      role: "Corporate Affairs Partner",
-      bio: "",
-      education: "University of Illinois at Urbana-Champaign",
-      linkedin: "https://www.linkedin.com/in/shritan-bhupathiraju-80b763181/",
-      email: "shritan2@illinois.edu",
-      image: shritanImg,
-      objectPosition: "50% 50%",
-    },
-    {
-      name: "Ivan Nang",
-      role: "Professional Development Partner",
-      bio: "",
-      education: "University of Illinois at Urbana-Champaign",
-      linkedin: "https://www.linkedin.com/in/ivan-nang/",
-      email: "ivannang@illinois.edu",
-      image: ivanImg,
-      objectPosition: "50% 50%",
-    },
-    {
-      name: "Anu Ghosh",
-      role: "Alumni Relations Partner",
-      bio: "",
-      education: "University of Illinois at Urbana-Champaign",
-      linkedin: "https://www.linkedin.com/in/anurag-ghosh-08b50827b/",
-      email: "aghos44@illinois.edu",
-      image: anuImg,
-      objectPosition: "50% 50%",
-    },
-    {
-      name: "Chinmay Rawat",
-      role: "Technology Partner",
-      bio: "",
-      education: "University of Illinois at Urbana-Champaign",
-      linkedin: "https://www.linkedin.com/in/chinmay-rawat-100977219/",
-      email: "crawat2@illinois.edu",
-      image: chinmayImg,
-      objectPosition: "50% 50%",
-    },
-    {
-      name: "Rohan Raman",
+      name: "Kaley Kingman",
       role: "Social Partner",
       bio: "",
       education: "University of Illinois at Urbana-Champaign",
-      linkedin: "https://www.linkedin.com/in/rohan-raman0/",
-      email: "rohanr8@illinois.edu",
-      image: rohanImg,
-      objectPosition: "50% 50%",
+      email: "kikik2@illinois.edu",
+      linkedin: "https://www.linkedin.com/in/kaley-kingman/",
+      image: kaleyImg,
     },
     {
-      name: "Rishabh Chhabra",
-      role: "Finance Partner",
+      name: "Vittoria Gallina",
+      role: "Professional Relations Partner",
       bio: "",
       education: "University of Illinois at Urbana-Champaign",
-      linkedin: "https://www.linkedin.com/in/rchhabra17/",
-      email: "chhabra7@illinois.edu",
-      image: rishabhImg,
-      objectPosition: "50% 50%",
+      email: "vg32@illinois.edu",
+      linkedin: "https://www.linkedin.com/in/vittoria-gallina/",
+      image: vittoriaImg,
+    },
+    {
+      name: "Arnav Nagaich",
+      role: "Tech Partner",
+      bio: "",
+      education: "University of Illinois at Urbana-Champaign",
+      email: "nagaich2@illinois.edu",
+      linkedin: "https://www.linkedin.com/in/arnav-nagaich-76400b2b2/",
+      image: arnavImg,
     },
   ];
+
+  const initials = (name: string) =>
+    name.split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase();
 
   return (
     <div className="min-h-screen">
@@ -280,18 +256,27 @@ const About = () => {
           </div>
           
           <div className="flex flex-wrap justify-center gap-8">
-            {leadership.map((leader, index) => (
-              <Card key={index} className="w-full md:w-[calc(50%_-_1rem)] lg:w-[calc(33.333%_-_1.333rem)] xl:w-[calc(25%_-_1.5rem)] p-6 shadow-medium hover:shadow-strong transition-all duration-300 border border-primary/20 hover:border-primary/40">
+            {leadership.map((leader) => (
+              <Card key={leader.name} className="w-full md:w-[calc(50%_-_1rem)] lg:w-[calc(33.333%_-_1.333rem)] xl:w-[calc(25%_-_1.5rem)] p-6 shadow-medium hover:shadow-strong transition-all duration-300 border border-primary/20 hover:border-primary/40">
                 <CardContent className="space-y-4">
                   <div className="w-full grid place-items-center mb-4">
                     <div className="w-24 h-24 rounded-full overflow-hidden shrink-0">
-                      <img
-                        src={leader.image}
-                        alt={leader.name}
-                        className="w-full h-full block object-cover"
-                        style={{ objectPosition: leader.objectPosition ?? "50% 50%" }}
-                        loading="lazy"
-                      />
+                      {leader.image ? (
+                        <img
+                          src={leader.image}
+                          alt={leader.name}
+                          className="w-full h-full block object-cover"
+                          style={{ objectPosition: leader.objectPosition ?? "50% 50%" }}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div
+                          className="w-full h-full grid place-items-center bg-[#13294B] text-white text-2xl font-semibold tracking-wide"
+                          aria-hidden="true"
+                        >
+                          {initials(leader.name)}
+                        </div>
+                      )}
                     </div>
                   </div>
                   
@@ -304,6 +289,7 @@ const About = () => {
                     <p className="text-sm text-muted-foreground text-center">{leader.bio}</p>
                   )}
                   
+                  {(leader.linkedin || leader.email) && (
                   <div className="flex justify-center space-x-3 pt-2 border-t border-border">
                     {leader.linkedin && (
                       <a 
@@ -324,6 +310,7 @@ const About = () => {
                       </a>
                     )}
                   </div>
+                  )}
                 </CardContent>
               </Card>
             ))}
